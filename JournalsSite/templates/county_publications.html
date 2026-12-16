@@ -1,118 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Publications for {{ county }}</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            line-height: 1.6;
-        }
-        h1 {
-            color: #333;
-        }
-        .publication-list {
-            list-style: none;
-            padding: 0;
-        }
-        .publication-list li {
-            margin-bottom: 10px;
-        }
-        .publication-list a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-        .publication-list a:hover {
-            text-decoration: underline;
-        }
-        .back-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #666;
-        }
-        .rss-link {
-            color: #ff8800;
-            font-size: 0.9em;
-            margin-left: 8px;
-            border: 1px solid #ff8800;
-            padding: 1px 6px;
-            border-radius: 3px;
-            text-decoration: none;
-        }
-        .rss-link:hover {
-            text-decoration: underline;
-        }
-        .feed-block {
-            margin-top: 20px;
-            border-top: 1px solid #ddd;
-            padding-top: 10px;
-        }
-        .feed-block h3 {
-            margin: 0 0 8px 0;
-        }
-        .story-list {
-            list-style: disc;
-            padding-left: 24px;
-            margin: 8px 0 0 0;
-        }
-        .story-list li {
-            margin-bottom: 4px;
-        }
-        .story-list a {
-            color: #444;
-            text-decoration: none;
-        }
-        .story-list a:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Publications for {{ county }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='county.css') }}" />
+    <script src="{{ url_for('static', filename='county.js') }}" defer></script>
 </head>
 <body>
-    <h1>Publications for {{ county }}</h1>
-
-    {% if publications %}
-        <ul class="publication-list">
-            {% for pub in publications %}
-                <li>
-                    <a href="{{ pub }}" target="_blank">{{ pub }}</a>
-                    {# RSS link, daca publicatia are un feed in rss_feeds.json #}
-                    {% set rss = rss_feeds.get(pub, {}).get('rss_url') if rss_feeds else None %}
-                    {% if rss %}
-                        <a href="{{ rss }}" target="_blank" class="rss-link">RSS</a>
-                    {% endif %}
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p>No publications found for {{ county }}.</p>
-    {% endif %}
-
-    {# Ultimele 3 stiri pentru publicatiile care au feed RSS #}
-    <h2>Latest stories</h2>
-    {% if feeds_with_stories %}
-        {% for pub, stories in feeds_with_stories.items() %}
-            {% if stories %}
-                <div class="feed-block">
-                    <h3>
-                        <a href="{{ pub }}" target="_blank">{{ pub }}</a>
-                        <a href="{{ rss_feeds.get(pub, {}).get('rss_url') }}" class="rss-link" target="_blank">RSS</a>
-                    </h3>
-                    <ul class="story-list">
-                        {% for story in stories %}
-                            <li>
-                                <a href="{{ story.link }}" target="_blank">{{ story.title }}</a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            {% endif %}
-        {% endfor %}
-    {% else %}
-        <p>No RSS stories available for {{ county }}.</p>
-    {% endif %}
-
-    <a href="/" class="back-link">&larr; Back to Map</a>
+    <header class="page-header">
+        <a href="/" class="back-link">&larr; Back to map</a>
+        <h1>{{ county }}</h1>
+        <p class="subtitle">
+            {{ publications|length }} publication{{ '' if publications|length == 1 else 's' }}
+            &middot; latest headlines from their RSS feeds
+        </p>
+    </header>
+ 
+    <main>
+        {% if publications %}
+            <div class="grid" id="grid" data-county="{{ county }}">
+                {% for pub in publications %}
+                    {# Only http(s) URLs are linked; anything else is shown as plain text. #}
+                    {% set safe = pub.startswith('http://') or pub.startswith('https://') %}
+                    {% set host = pub.split('//', 1)[-1].split('/', 1)[0]|replace('www.', '', 1) %}
+                    <article class="card is-loading" data-index="{{ loop.index0 }}" aria-busy="true">
+                        <header class="card-head">
+                            <h2>
+                                {% if safe %}
+                                    <a href="{{ pub }}" target="_blank" rel="noopener noreferrer">{{ host }}</a>
+                                {% else %}{{ host }}{% endif %}
+                            </h2>
+                            <span class="rss-slot"></span>
+                        </header>
+                        <div class="card-body">
+                            <div class="skeleton" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">No publications found for {{ county }}.</p>
+        {% endif %}
+    </main>
+ 
+    <noscript><p class="empty">Enable JavaScript to see the latest headlines.</p></noscript>
 </body>
 </html>
+ 
