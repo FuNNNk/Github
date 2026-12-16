@@ -1,5 +1,5 @@
 {
-  "Alba": ["https://www.albapesurse.ro/", "https://albapress.ro/", "https://alba24.ro/", "https://proalba.ro/", "https://albaexpres.ro/", "https://ziarulunirea.ro/", "https://reporterdealba.ro/", "https://news-alba.ro/", "https://www.ziar.com/ziare-Alba"],
+  "Alba": ["https://www.albapesurse.ro/", "https://albapress.ro/", "https://alba24.ro/", "https://proalba.ro/", "https://albaexpres.ro/", "https://ziarulunirea.ro/", "https://reporterdealba.ro/", "https://news-alba.ro/"],
   "Arad": ["https://www.aradonline.ro/", "https://www.glsa.ro/", "https://www.criticarad.ro/", "https://specialarad.ro/", "https://www.aradon.ro/", "https://aradexpres.ro/", "https://gazetadearad.ro/", "https://pandar.ro/", "https://www.ziar.com/ziare-Arad"],
   "Argeș": ["https://jurnaluldearges.ro/", "https://ziarulargesul.ro/", "https://www.argesenii.ro/", "https://argespress.ro/","https://anchetaonline.ro/", "https://ziaruldearges.ro/", "https://epitesti.ro/", "https://www.stiriarges.ro/"],
   "Bacău": ["https://ziaruldebacau.ro/", "https://mesagerulbacau.ro/", "https://www.bacau.ro/", "https://bacaul.ro/revista-presei-bacau/", "https://bacaupress.ro/", "https://debacau.ro/", "https://www.bacau.net/", "https://www.ziar.com/ziare-Bacau"],
@@ -8,7 +8,7 @@
   "Botoșani": ["https://www.monitorulbt.ro", "https://www.ziarulbt.ro"],
   "Brăila": ["https://www.adevarul.ro/braila", "https://www.obiectiv.ro/braila"],
   "Brașov": ["https://www.adevarul.ro/brasov", "https://www.monitorulbr.ro"],
-  "Bucharest": ["https://www.hotnews.ro", "https://www.digi24.ro"],
+  "Bucharest": [],
   "Buzău": ["https://www.adevarul.ro/buzau", "https://www.monitorulbuzau.ro"],
   "Călărași": ["https://www.adevarul.ro/calarasi", "https://www.ziarulcalarasi.ro"],
   "Caraș-Severin": ["https://www.adevarul.ro/caras-severin", "https://www.banatul.ro"],
@@ -38,7 +38,12 @@
   "Teleorman": ["https://www.adevarul.ro/teleorman", "https://www.ziarulteleorman.ro"],
   "Timiș": ["https://www.adevarul.ro/timisoara", "https://www.banat.ro"],
   "Tulcea": ["https://www.adevarul.ro/tulcea", "https://www.ziarultulcea.ro"],
-  "Vâlcea": ["https://www.adevarul.ro/valcea", "https://www.ziarulvalcea.ro"],
-  "Vaslui": ["https://www.adevarul.ro/vaslui", "https://www.ziarulvaslui.ro"],
-  "Vrancea": ["https://www.adevarul.ro/vrancea", "https://www.ziarulvrancea.ro"]
+  "Vâlcea": ["https://www.realitateavalceana.ro/"],
+  "Vaslui": [],
+  "Vrancea": [],
+  "National": ["https://www.hotnews.ro", "https://www.digi24.ro", "https://r3media.ro/", "https://www.gandul.ro/", "https://www.amosnews.ro/", "https://www.wowbiz.ro/"],
+  "Regional":{
+    "Transilvania":["https://www.informatiadetransilvania.ro/"],
+    "Ardeal": ["https://stiriardeal.ro/"]
+  }
 }
