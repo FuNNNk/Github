@@ -32,19 +32,87 @@
             margin-top: 20px;
             color: #666;
         }
+        .rss-link {
+            color: #ff8800;
+            font-size: 0.9em;
+            margin-left: 8px;
+            border: 1px solid #ff8800;
+            padding: 1px 6px;
+            border-radius: 3px;
+            text-decoration: none;
+        }
+        .rss-link:hover {
+            text-decoration: underline;
+        }
+        .feed-block {
+            margin-top: 20px;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+        .feed-block h3 {
+            margin: 0 0 8px 0;
+        }
+        .story-list {
+            list-style: disc;
+            padding-left: 24px;
+            margin: 8px 0 0 0;
+        }
+        .story-list li {
+            margin-bottom: 4px;
+        }
+        .story-list a {
+            color: #444;
+            text-decoration: none;
+        }
+        .story-list a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
     <h1>Publications for {{ county }}</h1>
+
     {% if publications %}
         <ul class="publication-list">
             {% for pub in publications %}
-                <li><a href="{{ pub }}" target="_blank">{{ pub }}</a></li>
+                <li>
+                    <a href="{{ pub }}" target="_blank">{{ pub }}</a>
+                    {# RSS link, daca publicatia are un feed in rss_feeds.json #}
+                    {% set rss = rss_feeds.get(pub, {}).get('rss_url') if rss_feeds else None %}
+                    {% if rss %}
+                        <a href="{{ rss }}" target="_blank" class="rss-link">RSS</a>
+                    {% endif %}
+                </li>
             {% endfor %}
         </ul>
     {% else %}
         <p>No publications found for {{ county }}.</p>
     {% endif %}
-    <a href="/" class="back-link">← Back to Map</a>
+
+    {# Ultimele 3 stiri pentru publicatiile care au feed RSS #}
+    <h2>Latest stories</h2>
+    {% if feeds_with_stories %}
+        {% for pub, stories in feeds_with_stories.items() %}
+            {% if stories %}
+                <div class="feed-block">
+                    <h3>
+                        <a href="{{ pub }}" target="_blank">{{ pub }}</a>
+                        <a href="{{ rss_feeds.get(pub, {}).get('rss_url') }}" class="rss-link" target="_blank">RSS</a>
+                    </h3>
+                    <ul class="story-list">
+                        {% for story in stories %}
+                            <li>
+                                <a href="{{ story.link }}" target="_blank">{{ story.title }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <p>No RSS stories available for {{ county }}.</p>
+    {% endif %}
+
+    <a href="/" class="back-link">&larr; Back to Map</a>
 </body>
 </html>

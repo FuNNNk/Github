@@ -1,0 +1,14 @@
+{
+  "_comment": "Template pentru feed-urile RSS ale publicatiilor din data/publication.json. Cheia de nivel 1 este judetul (identic cu cel din publication.json). Fiecare judet contine un obiect unde cheia este URL-ul publicatiei exact asa cum apare in publication.json, iar 'rss_url' este linkul catre feed-ul RSS. Completati rss_url pentru publicatiile care ofera feed; publicatiile fara feed pot lipsi sau pot avea rss_url null. Exemplele de mai jos sunt ilustrative, nu URL-uri RSS reale verificate.",
+  "Alba": {
+    "https://www.albapesurse.ro/": { "rss_url": "https://www.albapesurse.ro/feed/" },
+    "https://alba24.ro/": { "rss_url": "https://alba24.ro/feed/" }
+  },
+  "Arad": {
+    "https://www.aradonline.ro/": { "rss_url": "https://www.aradonline.ro/feed/" },
+    "https://specialarad.ro/": { "rss_url": "https://specialarad.ro/feed/" }
+  },
+  "Argeș": {
+    "https://jurnaluldearges.ro/": { "rss_url": "https://jurnaluldearges.ro/feed/" }
+  }
+}
